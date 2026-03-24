@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IBM Certification Practice Test</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #054ada;
+            --secondary-color: #f4f4f4;
+            --success-color: #198754;
+            --danger-color: #dc3545;
+            --dark-color: #212529;
+            --light-color: #f8f9fa;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-color);
+            color: var(--dark-color);
+        }
+        
+        .navbar {
+            background-color: var(--primary-color);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 10px 0;
+        }
+        
+        .navbar-brand {
+            font-weight: bold;
+            color: white !important;
+            display: flex;
+            align-items: center;
+            font-size: 1.3rem;
+        }
+        
+        .logo {
+            width: 40px;
+            height: 40px;
+            margin-right: 12px;
+            background: linear-gradient(135deg, #ffffff, #e0e0e0);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .logo i {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+        }
+        
+        .logo-text {
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        
+        .logo-subtitle {
+            font-size: 0.65rem;
+            font-weight: 400;
+            opacity: 0.9;
+            letter-spacing: 0.5px;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color), #3a6bd1);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .hero-section h1 {
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        
+        .hero-section p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .card {
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border: none;
+            margin-bottom: 25px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card-header {
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 10px 10px 0 0 !important;
+            font-weight: 600;
+        }
+        
+        .question-card {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        
+        .question-card.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .option-label {
+            display: block;
+            padding: 15px;
+            margin-bottom: 10px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .option-label:hover {
+            background-color: rgba(5, 74, 218, 0.05);
+            border-color: var(--primary-color);
+        }
+        
+        .option-label.selected {
+            background-color: rgba(5, 74, 218, 0.1);
+            border-color: var(--primary-color);
+            font-weight: 500;
+        }
+        
+        .option-label input[type="radio"] {
+            margin-right: 10px;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        
+        .btn-primary:hover {
+            background-color: #0339b0;
+            border-color: #0339b0;
+        }
+        
+        .progress-container {
+            margin: 30px 0;
+        }
+        
+        .progress {
+            height: 10px;
+            border-radius: 5px;
+        }
+        
+        .progress-bar {
+            background-color: var(--primary-color);
+        }
+        
+        .result-section {
+            display: none;
+            text-align: center;
+            padding: 40px 0;
+        }
+        
+        .result-section.show {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: conic-gradient(var(--primary-color) 0%, var(--primary-color) var(--score), #e0e0e0 var(--score));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            position: relative;
+        }
+        
+        .score-circle::before {
+            content: '';
+            position: absolute;
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background-color: white;
+        }
+        
+        .score-value {
+            position: relative;
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .answer-review {
+            text-align: left;
+            margin-top: 30px;
+        }
+        
+        .answer-review .card {
+            margin-bottom: 15px;
+        }
+        
+        .correct-answer {
+            color: var(--success-color);
+            font-weight: 600;
+        }
+        
+        .incorrect-answer {
+            color: var(--danger-color);
+            font-weight: 600;
+        }
+        
+        .user-answer {
+            padding: 5px 10px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-left: 10px;
+        }
+        
+        .user-answer.correct {
+            background-color: rgba(25, 135, 84, 0.1);
+            color: var(--success-color);
+        }
+        
+        .user-answer.incorrect {
+            background-color: rgba(220, 53, 69, 0.1);
+            color: var(--danger-color);
+        }
+        
+        .footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 30px 0;
+            margin-top: 50px;
+        }
+        
+        .timer {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        
+        .question-counter {
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+        
+        .attempts-counter {
+            font-size: 0.9rem;
+            color: #6c757d;
+            margin-top: 10px;
+        }
+        
+        .instructions {
+            background-color: rgba(5, 74, 218, 0.05);
+            border-left: 4px solid var(--primary-color);
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .explanation {
+            background-color: #f8f9fa;
+            border-left: 3px solid var(--primary-color);
+            padding: 10px 15px;
+            margin-top: 15px;
+            border-radius: 0 5px 5px 0;
+            font-style: italic;
+            color: #495057;
+        }
+        
+        .hero-logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            background: white;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .hero-logo i {
+            color: var(--primary-color);
+            font-size: 3rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div>
+                    <div class="logo-text">IBM Certify</div>
+                    <div class="logo-subtitle">PRACTICE TEST</div>
+                </div>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#practice">Practice Test</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="hero-logo">
+                <i class="fas fa-certificate"></i>
+            </div>
+            <h1>IBM Certification Practice Test</h1>
+            <p>Prepare for your IBM certification with our comprehensive practice test. Test your knowledge on data analysis, statistics, and more.</p>
+            <a href="#practice" class="btn btn-light btn-lg">Start Practice Test</a>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container my-5">
+        <!-- Features Section -->
+        <section id="features" class="row mb-5">
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 text-center">
+                    <div class="card-body">
+                        <div class="feature-icon">
+                            <i class="fas fa-question-circle"></i>
+                        </div>
+                        <h5 class="card-title">Comprehensive Questions</h5>
+                        <p class="card-text">Practice with a variety of questions covering key IBM certification topics.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 text-center">
+                    <div class="card-body">
+                        <div class="feature-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h5 class="card-title">Timed Practice</h5>
+                        <p class="card-text">Improve your time management skills with our timed practice sessions.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 text-center">
+                    <div class="card-body">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h5 class="card-title">Detailed Results</h5>
+                        <p class="card-text">Get detailed feedback on your performance with correct answers and explanations.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Practice Test Section -->
+        <section id="practice" class="mb-5">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="mb-0">IBM Certification Practice Test</h4>
+                        </div>
+                        <div class="card-body">
+                            <!-- Test Instructions -->
+                            <div id="test-instructions" class="instructions">
+                                <h5>Test Instructions</h5>
+                                <ul>
+                                    <li>This practice test contains 17 multiple-choice questions.</li>
+                                    <li>Each question has four options, select the most appropriate answer.</li>
+                                    <li>You have 25 minutes to complete the test.</li>
+                                    <li>You can navigate between questions using the "Previous" and "Next" buttons.</li>
+                                    <li>Click "Submit Test" when you're finished to see your results.</li>
+                                </ul>
+                                <button id="start-test-btn" class="btn btn-primary">Start Test</button>
+                            </div>
+
+                            <!-- Test Content -->
+                            <div id="test-content" style="display: none;">
+                                <!-- Timer and Progress -->
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <div class="timer">
+                                        <i class="fas fa-clock me-2"></i>
+                                        <span id="timer">25:00</span>
+                                    </div>
+                                    <div class="question-counter">
+                                        Question <span id="current-question">1</span> of <span id="total-questions">17</span>
+                                    </div>
+                                </div>
+
+                                <div class="progress-container">
+                                    <div class="progress">
+                                        <div id="progress-bar" class="progress-bar" role="progressbar" style="width: 6%"></div>
+                                    </div>
+                                </div>
+
+                                <div class="attempts-counter">
+                                    You have used <span id="attempts-used">0</span> of <span id="attempts-total">2</span> attempts
+                                </div>
+
+                                <!-- Questions -->
+                                <div id="questions-container">
+                                    <!-- Question 1 -->
+                                    <div class="question-card active" data-question="1">
+                                        <h5 class="mb-3">Question 1</h5>
+                                        <p class="mb-4">What is meta data?</p>
+                                        <div class="options-container">
+                                            <label class="option-label">
+                                                <input type="radio" name="q1" value="a">
+                                                Data about metal fatigue
+                                            </label>
+                                            <label class="option-label">
+                                                <input type="radio" name="q1" value="b">
+                                                The metabolism data in a clinical trial
+                                            </label>
+                                            <label class="option-label">
+                                                <input type="radio" name="q1" value="c">
+                                                The data about metamorphism
+                                            </label>
+                                            <label class="option-label">
+                                                <input type="radio" name="q1" value="d">
+                                                It's the data about data
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <!-- Question 2 -->
+                                    <div class="question-card" data-question="2">
+                                        <h5 class="mb-3">Question 2</h5>
+                                        <p class="mb-4">Which of the following is not an example of big data?</p>
+                                        <div class="options-container">
+                                            <label class="option-label">
+                                                <input type="radio" name="q2" value="a">
+                                                Number of photos uploaded to the internet daily
+                                            </label>
+                                            <label class="option-label">
+                                                <input type="radio" name="q2" value="b">
+                                                Emails sent daily by email providers
+                                            </label>
+                                            <label class="option-label">
+                                                <input type="radio" name="q2" value="c">
+                                                Number of tall basketball players in the NBA
+                                            </label>
+                                            <label class="option-label">
+                                                <input type="radio" name="q2" value="d">
+                                                Weekly personal credit card transaction data from local credit card companies
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <!-- Question 3 -->
+                                    <div class="question-card" data-question="3">
+                                        <h5 class="mb-3">Question 3</h5>
+                                        <p class="mb-4">SPSS is ideally suited to analyze data stored in:</p>
+                                        <div class="options-container">
+                                            <label class="option-label">
+                                                <input type="radio" name="q3" value="a">
+                                                Books as words and paragraphs
+                                            </label>
+                                            <label class="option-label">
+                                                <input type="radio" name="q3" value="b">
+                                                Digital video files of Hollywood movies
+                                            </label>
+                                            <label class="option-label">
+                                                <input type="radio" name="q3" value="c">
+                                                Tables as rows and columns
+                                            </label>
+                                            <label class="option-label">
+                                                <input type="radio" name="q3" value="d">
+                                                Digital audio files of music records
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <!-- Question 4 -->
+                                    <div class="question-card" data-question="4">
+                                        <h5 class="mb-3">Question 4</h5>
+                                        <p class="mb-4">Reproducibility in statistical analysis requires one to use statistical software that supports:</p>
+                                        <div class="options-container">
+                                            <label class="option-label">
+                                                <input type="radio" name="q4" value="a">
+                                                Free usage for analysis
+                                            </label>
+                                            <label class="option-label">
+                                                <input type="radio" name="q4" value="b">
+                                                Syntax (script) based analysis
+                                            </label>
+                                            <label class="option-label">
+                                                <input type="radio" name="q4" value="c">
+                                                Tabular output of results
+                                            </label>
+                                            <label class="option-label">
+                                                <input type="radio" name="q4" value="d">
+                                                A point and click environment
+                                            </label>
+                                        </div>
+                                        <div class="explanation">
+                                            Syntax (script) based analysis allows others to run the exact same code to get the same results.
+                                        </div>
+                                    </div>
+
+                                    <!-- Question 5 -->
+                                    <div class="question-card" data-question="5">
+                                        <h5 class="mb-3">Question 5</h5>
+                                        <p class="mb-4">Which of the following is an example of categorical data?</p>
+                                        <div class="options-container">
+                                            <label class="option-label">
+                                                <input type="radio" name="q5" value="a">
+                                                Number of fire hydrants in a city
+                                            </label>
+                                            <label class="option-label">
+                                                <input type="radio" name="q5" value="b">
+                                                Number of children at a kindergarten
+                                            </label>
+                                            <label class="option-label">
+                                                <input type="radio" name="q5" value="c">
+                                                Length of the river Nile
+                                            </label>
+                                            <label class="option-label">
+                                                <input type="radio" name="q5" value="d">
+                                                Mode of travel to work
+                                            </label>
+                                        </div>
+                                        <div class="explanation">
+                                            Mode of travel (e.g., car, bus, bike) represents groups/categories, not measurements or counts.
+                                        </div>
+                                    </div>
+
+                                    <!-- Question 6 -->
+                                    <div class="question-card" data-question="6">
+                                        <h5 class="mb-3">Question 6</h5>
+                                        <p class="mb-4">Which of the following is not an example of ordinal data?</p>
+                                        <div class="options-container">
+                                            <label class="option-label">
+                                                <input type="radio" name="q6" value="a">
+                                                Ranking of athletes in an Olympic competition
+                                            </label>
+                                            <label class="option-label">
+                                                <input type="radio" name="q6" value="b">
+                                                Number of trees in a park
+                                            </label>
+                                            <label class="option-label">
+                                                <input type="radio" name="q6" value="c">
+                                                Level of happiness on a scale of 1 to 5
+                                            </label>
+                                            <label class="option-label">
+                                                <input type="radio" name="q6" value="d">
+                                                Street numbers
+                                            </label>
+                                        </div>
+                                        <div class="explanation">
+                                            Number of trees is discrete quantitative data (ratio), not just an ordered rank.
+                                        </div>
+                                    </div>
+
+                                    <!-- Question 7 -->
+                                    <div class="question-card" data-question="7">
+                                        <h5 class="mb-3">Question 7</h5>
+                                        <p class="mb-4">Which of the following is an example of interval data?</p>
+                                        <div class="options-container">
+                                            <label class="option-label">
+                                                <input type="radio" name="q7" value="a">
+                                                The ethnicity of a person
+                                            </label>
+                                            <label class="option-label">
+                                                <input type="radio" name="q7" value="b">
+                                                "None", "Some", "Frequent" - representing the frequency of exercise
+                                            </label>
+                                            <label class="option-label">
+                                                <input type="radio" name="q7" value="c">
+                                                First, second and third rankings in a sports competition
+                                            </label>
+                                            <label class="option-label">
+                                                <input type="radio" name="q7" value="d">
+                                                Weight
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <!-- Question 8 -->
+                                    <div class="question-card" data-question="8">
+                                        <h5 class="mb-3">Question 8</h5>
+                                        <p class="mb-4">In statistical analysis, which of the following best describes the difference between descriptive and inferential statistics?</p>
+                                        <div class="options-container">
+                                            <label class="option-label">
+                                                <input type="radio" name="q8" value="a">
+                                                Descriptive statistics summarize data, while inferential statistics make predictions about a population
+                                            </label>
+                                            <label class="option-label">
+                                                <input type="radio" name="q8" value="b">
+                                                Descriptive statistics make predictions, while inferential statistics summarize data
+                                            </label>
+                                            <label class="option-label">
+                                                <input type="radio" name="q8" value="c">
+                                                There is no difference between the two
+                                            </label>
+                                            <label class="option-label">
+                                                <input type="radio" name="q8" value="d">
+                                                Descriptive statistics are used for qualitative data, while inferential statistics are used for quantitative data
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <!-- Question 9 -->
+                                    <div class="question-card" data-question="9">
+                                        <h5 class="mb-3">Question 9</h5>
+                                        <p class="mb-4">Which of the following is a characteristic of a normal distribution?</p>
+                                        <div class="options-container">
+                                            <label class="option-label">
+                                                <input type="radio" name="q9" value="a">
+                                                Skewed to the right
+                                            </label>
+                                            <label class="option-label">
+                                                <input type="radio" name="q9" value="b">
+                                                Skewed to the left
+                                            </label>
+                                            <label class="option-label">
+                                                <input type="radio" name="q9" value="c">
+                                                Symmetric around the mean
+                                            </label>
+                                            <label class="option-label">
+                                                <input type="radio" name="q9" value="d">
+                                                Bimodal
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <!-- Question 10 -->
+                                    <div class="question-card" data-question="10">
+                                        <h5 class="mb-3">Question 10</h5>
+                                        <p class="mb-4">If the standard deviation of a variable is larger than the mean, the variable depicts:</p>
+                                        <div class="options-container">
+                                            <label class="option-label">
+                                                <input type="radio" name="q10" value="a">
+                                                Fluidity
+                                            </label>
+                                            <label class="option-label">
+                                                <input type="radio" name="q10" value="b">
+                                                Low variance
+                                            </label>
+                                            <label class="option-label">
+                                                <input type="radio" name="q10" value="c">
+                                                Smoothness
+                                            </label>
+                                            <label class="option-label">
+                                                <input type="radio" name="q10" value="d">
+                                                High variance
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <!-- Question 11 -->
+                                    <div class="question-card" data-question="11">
+                                        <h5 class="mb-3">Question 11</h5>
+                                        <p class="mb-4">Median represents a value in the data set where:</p>
+                                        <div class="options-container">
+                                            <label class="option-label">
+                                                <input type="radio" name="q11" value="a">
+                                                Half of the observations are above the median and the other half below it
+                                            </label>
+                                            <label class="option-label">
+                                                <input type="radio" name="q11" value="b">
+                                                Most observations are negative
+                                            </label>
+                                            <label class="option-label">
+                                                <input type="radio" name="q11" value="c">
+                                                Half of the observations are known and the other half not known
+                                            </label>
+                                            <label class="option-label">
+                                                <input type="radio" name="q11" value="d">
+                                                Most observations are positive
+                                            </label>
+                                        </div>
+                                        <div class="explanation">
+                                            The median is the "middle" value.
+                                        </div>
+                                    </div>
+
+                                    <!-- Question 12 -->
+                                    <div class="question-card" data-question="12">
+                                        <h5 class="mb-3">Question 12</h5>
+                                        <p class="mb-4">The probability of getting a 2 by rolling TWO six-sided dice (with sides labeled as 1, 2, 3, 4, 5, 6) is:</p>
+                                        <div class="options-container">
+                                            <label class="option-label">
+                                                <input type="radio" name="q12" value="a">
+                                                1/36
+                                            </label>
+                                            <label class="option-label">
+                                                <input type="radio" name="q12" value="b">
+                                                1/18
+                                            </label>
+                                            <label class="option-label">
+                                                <input type="radio" name="q12" value="c">
+                                                2
+                                            </label>
+                                            <label class="option-label">
+                                                <input type="radio" name="q12" value="d">
+                                                2/36
+                                            </label>
+                                        </div>
+                                        <div class="explanation">
+                                            The only way to get a total of 2 is (1, 1). Total outcomes = 6 × 6 = 36. So, 1/36.
+                                        </div>
+                                    </div>
+
+                                    <!-- Question 13 -->
+                                    <div class="question-card" data-question="13">
+                                        <h5 class="mb-3">Question 13</h5>
+                                        <p class="mb-4">What is the best way to determine the significance of relationship between two categorical variables?</p>
+                                        <div class="options-container">
+                                            <label class="option-label">
+                                                <input type="radio" name="q13" value="a">
+                                                A regression model
+                                            </label>
+                                            <label class="option-label">
+                                                <input type="radio" name="q13" value="b">
+                                                A Pearson Correlation test
+                                            </label>
+                                            <label class="option-label">
+                                                <input type="radio" name="q13" value="c">
+                                                A Chi-square test
+                                            </label>
+                                            <label class="option-label">
+                                                <input type="radio" name="q13" value="d">
+                                                A t-test
+                                            </label>
+                                        </div>
+                                        <div class="explanation">
+                                            Chi-square is specifically designed for testing relationships between categories.
+                                        </div>
+                                    </div>
+
+                                    <!-- Question 14 -->
+                                    <div class="question-card" data-question="14">
+                                        <h5 class="mb-3">Question 14</h5>
+                                        <p class="mb-4">If two continuous variables are positively correlated, their scatter plot will depict:</p>
+                                        <div class="options-container">
+                                            <label class="option-label">
+                                                <input type="radio" name="q14" value="a">
+                                                A flat line
+                                            </label>
+                                            <label class="option-label">
+                                                <input type="radio" name="q14" value="b">
+                                                A downward sloping curve
+                                            </label>
+                                            <label class="option-label">
+                                                <input type="radio" name="q14" value="c">
+                                                An upward sloping curve
+                                            </label>
+                                            <label class="option-label">
+                                                <input type="radio" name="q14" value="d">
+                                                None of the above
+                                            </label>
+                                        </div>
+                                        <div class="explanation">
+                                            As one variable increases, the other does too, creating an upward trend.
+                                        </div>
+                                    </div>
+
+                                    <!-- Question 15 -->
+                                    <div class="question-card" data-question="15">
+                                        <h5 class="mb-3">Question 15</h5>
+                                        <p class="mb-4">What is the best way to determine the significance of relationship between two continuous variables?</p>
+                                        <div class="options-container">
+                                            <label class="option-label">
+                                                <input type="radio" name="q15" value="a">
+                                                A regression model
+                                            </label>
+                                            <label class="option-label">
+                                                <input type="radio" name="q15" value="b">
+                                                A Pearson Correlation test
+                                            </label>
+                                            <label class="option-label">
+                                                <input type="radio" name="q15" value="c">
+                                                A Chi-square test
+                                            </label>
+                                            <label class="option-label">
+                                                <input type="radio" name="q15" value="d">
+                                                A t-test
+                                            </label>
+                                        </div>
+                                        <div class="explanation">
+                                            Pearson Correlation measures the linear relationship between two continuous variables.
+                                        </div>
+                                    </div>
+
+                                    <!-- Question 16 -->
+                                    <div class="question-card" data-question="16">
+                                        <h5 class="mb-3">Question 16</h5>
+                                        <p class="mb-4">A good chart should not be missing the following:</p>
+                                        <div class="options-container">
+                                            <label class="option-label">
+                                                <input type="radio" name="q16" value="a">
+                                                A self-explanatory variable title
+                                            </label>
+                                            <label class="option-label">
+                                                <input type="radio" name="q16" value="b">
+                                                Thick borders
+                                            </label>
+                                            <label class="option-label">
+                                                <input type="radio" name="q16" value="c">
+                                                A dark background colour
+                                            </label>
+                                            <label class="option-label">
+                                                <input type="radio" name="q16" value="d">
+                                                Bright colours
+                                            </label>
+                                        </div>
+                                        <div class="explanation">
+                                            Clarity is key; a chart is useless if you don't know what it's measuring.
+                                        </div>
+                                    </div>
+
+                                    <!-- Question 17 -->
+                                    <div class="question-card" data-question="17">
+                                        <h5 class="mb-3">Question 17</h5>
+                                        <p class="mb-4">What is the best practice to display axes labels?</p>
+                                        <div class="options-container">
+                                            <label class="option-label">
+                                                <input type="radio" name="q17" value="a">
+                                                Use self-explanatory variables
+                                            </label>
+                                            <label class="option-label">
+                                                <input type="radio" name="q17" value="b">
+                                                Use variable names
+                                            </label>
+                                            <label class="option-label">
+                                                <input type="radio" name="q17" value="c">
+                                                Use bold font to highlight labels
+                                            </label>
+                                            <label class="option-label">
+                                                <input type="radio" name="q17" value="d">
+                                                Don't use any labels
+                                            </label>
+                                        </div>
+                                        <div class="explanation">
+                                            You should use descriptive labels (e.g., "Height in cm") rather than code-heavy variable names (e.g., ht_01).
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Navigation Buttons -->
+                                <div class="d-flex justify-content-between mt-4">
+                                    <button id="prev-btn" class="btn btn-outline-primary" disabled>Previous</button>
+                                    <button id="next-btn" class="btn btn-primary">Next</button>
+                                    <button id="submit-btn" class="btn btn-success" style="display: none;">Submit Test</button>
+                                </div>
+                            </div>
+
+                            <!-- Results Section -->
+                            <div id="result-section" class="result-section">
+                                <h2 class="mb-4">Your Test Results</h2>
+                                
+                                <div class="score-circle" style="--score: 0%">
+                                    <div class="score-value">0%</div>
+                                </div>
+                                
+                                <h3 id="result-message" class="mb-4"></h3>
+                                
+                                <div class="answer-review" id="answer-review">
+                                    <!-- Answer review will be populated here -->
+                                </div>
+                                
+                                <div class="mt-4">
+                                    <button id="retake-btn" class="btn btn-primary me-2">Retake Test</button>
+                                    <button id="review-answers-btn" class="btn btn-outline-primary">Review Answers</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="row mb-5">
+            <div class="col-lg-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h4 class="mb-0">About This Practice Test</h4>
+                    </div>
+                    <div class="card-body">
+                        <p>This practice test is designed to help you prepare for IBM certification exams. The questions cover various topics in data analysis, statistics, and data science that are commonly found in IBM certification tests.</p>
+                        <p>By practicing with these questions, you can:</p>
+                        <ul>
+                            <li>Assess your knowledge of key concepts</li>
+                            <li>Identify areas where you need more study</li>
+                            <li>Get familiar with the format of certification questions</li>
+                            <li>Improve your test-taking skills</li>
+                        </ul>
+                        <p>Remember that this is a practice test and not the actual certification exam. Use it as a learning tool to enhance your understanding and preparation.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="logo me-3">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div>
+                            <h5 class="mb-0">IBM Certify</h5>
+                            <small>PRACTICE TEST</small>
+                        </div>
+                    </div>
+                    <p>Prepare for your IBM certification with our comprehensive practice tests.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <h5>Connect With Us</h5>
+                    <div class="social-links">
+                        <a href="#" class="text-white me-3"><i class="fab fa-facebook fa-lg"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-twitter fa-lg"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-linkedin fa-lg"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-github fa-lg"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4 bg-light">
+            <div class="text-center">
+                <p>&copy; 2023 IBM Certification Practice. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Test variables
+            let currentQuestion = 1;
+            const totalQuestions = 17;
+            let timerInterval;
+            let timeRemaining = 1500; // 25 minutes in seconds
+            let attempts = 0;
+            const maxAttempts = 2;
+            
+            // Correct answers
+            const correctAnswers = {
+                q1: 'd', // It's the data about data
+                q2: 'c', // Number of tall basketball players in the NBA
+                q3: 'c', // Tables as rows and columns
+                q4: 'b', // Syntax (script) based analysis
+                q5: 'd', // Mode of travel to work
+                q6: 'b', // Number of trees in a park
+                q7: 'd', // Weight
+                q8: 'a', // Descriptive statistics summarize data, while inferential statistics make predictions about a population
+                q9: 'c', // Symmetric around the mean
+                q10: 'd', // High variance
+                q11: 'a', // Half of the observations are above the median and the other half below it
+                q12: 'a', // 1/36
+                q13: 'c', // A Chi-square test
+                q14: 'c', // An upward sloping curve
+                q15: 'b', // A Pearson Correlation test
+                q16: 'a', // A self-explanatory variable title
+                q17: 'a'  // Use self-explanatory variables
+            };
+            
+            // DOM elements
+            const startTestBtn = document.getElementById('start-test-btn');
+            const testInstructions = document.getElementById('test-instructions');
+            const testContent = document.getElementById('test-content');
+            const resultSection = document.getElementById('result-section');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const submitBtn = document.getElementById('submit-btn');
+            const retakeBtn = document.getElementById('retake-btn');
+            const reviewAnswersBtn = document.getElementById('review-answers-btn');
+            const timerElement = document.getElementById('timer');
+            const currentQuestionElement = document.getElementById('current-question');
+            const totalQuestionsElement = document.getElementById('total-questions');
+            const progressBar = document.getElementById('progress-bar');
+            const attemptsUsedElement = document.getElementById('attempts-used');
+            const attemptsTotalElement = document.getElementById('attempts-total');
+            
+            // Initialize
+            totalQuestionsElement.textContent = totalQuestions;
+            attemptsTotalElement.textContent = maxAttempts;
+            
+            // Event listeners
+            startTestBtn.addEventListener('click', startTest);
+            prevBtn.addEventListener('click', showPreviousQuestion);
+            nextBtn.addEventListener('click', showNextQuestion);
+            submitBtn.addEventListener('click', submitTest);
+            retakeBtn.addEventListener('click', retakeTest);
+            reviewAnswersBtn.addEventListener('click', reviewAnswers);
+            
+            // Option selection handling
+            const optionLabels = document.querySelectorAll('.option-label');
+            optionLabels.forEach(label => {
+                label.addEventListener('click', function() {
+                    // Remove selected class from all options in the same question
+                    const questionContainer = this.closest('.question-card');
+                    const allOptions = questionContainer.querySelectorAll('.option-label');
+                    allOptions.forEach(opt => opt.classList.remove('selected'));
+                    
+                    // Add selected class to clicked option
+                    this.classList.add('selected');
+                });
+            });
+            
+            // Functions
+            function startTest() {
+                testInstructions.style.display = 'none';
+                testContent.style.display = 'block';
+                startTimer();
+            }
+            
+            function startTimer() {
+                timerInterval = setInterval(() => {
+                    timeRemaining--;
+                    const minutes = Math.floor(timeRemaining / 60);
+                    const seconds = timeRemaining % 60;
+                    timerElement.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                    
+                    if (timeRemaining <= 0) {
+                        clearInterval(timerInterval);
+                        submitTest();
+                    }
+                }, 1000);
+            }
+            
+            function showPreviousQuestion() {
+                if (currentQuestion > 1) {
+                    document.querySelector(`.question-card[data-question="${currentQuestion}"]`).classList.remove('active');
+                    currentQuestion--;
+                    document.querySelector(`.question-card[data-question="${currentQuestion}"]`).classList.add('active');
+                    updateProgress();
+                }
+            }
+            
+            function showNextQuestion() {
+                if (currentQuestion < totalQuestions) {
+                    document.querySelector(`.question-card[data-question="${currentQuestion}"]`).classList.remove('active');
+                    currentQuestion++;
+                    document.querySelector(`.question-card[data-question="${currentQuestion}"]`).classList.add('active');
+                    updateProgress();
+                }
+            }
+            
+            function updateProgress() {
+                currentQuestionElement.textContent = currentQuestion;
+                const progressPercentage = Math.round((currentQuestion / totalQuestions) * 100);
+                progressBar.style.width = `${progressPercentage}%`;
+                
+                // Update navigation buttons
+                prevBtn.disabled = currentQuestion === 1;
+                nextBtn.style.display = currentQuestion === totalQuestions ? 'none' : 'inline-block';
+                submitBtn.style.display = currentQuestion === totalQuestions ? 'inline-block' : 'none';
+            }
+            
+            function submitTest() {
+                clearInterval(timerInterval);
+                
+                // Calculate score
+                let score = 0;
+                const userAnswers = {};
+                
+                for (let i = 1; i <= totalQuestions; i++) {
+                    const questionName = `q${i}`;
+                    const selectedOption = document.querySelector(`input[name="${questionName}"]:checked`);
+                    
+                    if (selectedOption) {
+                        userAnswers[questionName] = selectedOption.value;
+                        if (selectedOption.value === correctAnswers[questionName]) {
+                            score++;
+                        }
+                    } else {
+                        userAnswers[questionName] = null;
+                    }
+                }
+                
+                const scorePercentage = Math.round((score / totalQuestions) * 100);
+                
+                // Update attempts
+                attempts++;
+                attemptsUsedElement.textContent = attempts;
+                
+                // Show results
+                showResults(score, scorePercentage, userAnswers);
+            }
+            
+            function showResults(score, scorePercentage, userAnswers) {
+                testContent.style.display = 'none';
+                resultSection.classList.add('show');
+                
+                // Update score circle
+                const scoreCircle = document.querySelector('.score-circle');
+                scoreCircle.style.setProperty('--score', `${scorePercentage}%`);
+                document.querySelector('.score-value').textContent = `${scorePercentage}%`;
+                
+                // Update result message
+                const resultMessage = document.getElementById('result-message');
+                if (scorePercentage >= 80) {
+                    resultMessage.textContent = `Excellent! You scored ${score} out of ${totalQuestions}. You're well prepared for the certification exam.`;
+                    resultMessage.className = 'mb-4 text-success';
+                } else if (scorePercentage >= 60) {
+                    resultMessage.textContent = `Good job! You scored ${score} out of ${totalQuestions}. With a bit more practice, you'll be ready.`;
+                    resultMessage.className = 'mb-4 text-warning';
+                } else {
+                    resultMessage.textContent = `You scored ${score} out of ${totalQuestions}. Keep studying and try again.`;
+                    resultMessage.className = 'mb-4 text-danger';
+                }
+                
+                // Generate answer review
+                generateAnswerReview(userAnswers);
+            }
+            
+            function generateAnswerReview(userAnswers) {
+                const answerReview = document.getElementById('answer-review');
+                answerReview.innerHTML = '';
+                
+                for (let i = 1; i <= totalQuestions; i++) {
+                    const questionName = `q${i}`;
+                    const questionCard = document.querySelector(`.question-card[data-question="${i}"]`);
+                    const questionText = questionCard.querySelector('p').textContent;
+                    const userAnswer = userAnswers[questionName];
+                    const correctAnswer = correctAnswers[questionName];
+                    
+                    // Get option text
+                    const options = questionCard.querySelectorAll('.option-label');
+                    let correctAnswerText = '';
+                    let userAnswerText = '';
+                    
+                    options.forEach(option => {
+                        const input = option.querySelector('input');
+                        if (input.value === correctAnswer) {
+                            correctAnswerText = option.textContent.trim();
+                        }
+                        if (input.value === userAnswer) {
+                            userAnswerText = option.textContent.trim();
+                        }
+                    });
+                    
+                    // Get explanation if available
+                    const explanationElement = questionCard.querySelector('.explanation');
+                    let explanationText = '';
+                    if (explanationElement) {
+                        explanationText = explanationElement.textContent.trim();
+                    }
+                    
+                    // Create review card
+                    const reviewCard = document.createElement('div');
+                    reviewCard.className = 'card';
+                    
+                    const isCorrect = userAnswer === correctAnswer;
+                    
+                    reviewCard.innerHTML = `
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h6 class="mb-0">Question ${i}</h6>
+                            <span class="${isCorrect ? 'correct-answer' : 'incorrect-answer'}">
+                                ${isCorrect ? 'Correct' : 'Incorrect'}
+                            </span>
+                        </div>
+                        <div class="card-body">
+                            <p class="mb-2">${questionText}</p>
+                            <p class="mb-1">
+                                <strong>Your answer:</strong> 
+                                ${userAnswer ? `<span class="user-answer ${isCorrect ? 'correct' : 'incorrect'}">${userAnswerText}</span>` : 'Not answered'}
+                            </p>
+                            ${!isCorrect ? `<p class="mb-1"><strong>Correct answer:</strong> <span class="correct-answer">${correctAnswerText}</span></p>` : ''}
+                            ${explanationText ? `<div class="explanation mt-2">${explanationText}</div>` : ''}
+                        </div>
+                    `;
+                    
+                    answerReview.appendChild(reviewCard);
+                }
+            }
+            
+            function retakeTest() {
+                // Reset test
+                currentQuestion = 1;
+                timeRemaining = 1500; // 25 minutes
+                
+                // Clear all selections
+                const radioInputs = document.querySelectorAll('input[type="radio"]');
+                radioInputs.forEach(input => input.checked = false);
+                
+                // Remove selected classes
+                const selectedOptions = document.querySelectorAll('.option-label.selected');
+                selectedOptions.forEach(option => option.classList.remove('selected'));
+                
+                // Show first question
+                document.querySelectorAll('.question-card').forEach(card => card.classList.remove('active'));
+                document.querySelector('.question-card[data-question="1"]').classList.add('active');
+                
+                // Reset UI
+                testContent.style.display = 'block';
+                resultSection.classList.remove('show');
+                
+                // Reset progress
+                updateProgress();
+                
+                // Start timer again
+                startTimer();
+            }
+            
+            function reviewAnswers() {
+                // Scroll to answer review
+                document.getElementById('answer-review').scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    </script>
+</body>
+</html>
